@@ -379,6 +379,26 @@ const detailItems: { label: string; value: string }[] = [
     padding: clamp(1.35rem, 4vw, 2.5rem);
   }
 
+  .project-content .diamond-easy-clip-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 1.75rem 0 2.75rem;
+  }
+
+  .project-content .diamond-easy-clip-grid .diamond-easy-media {
+    margin: 0;
+  }
+
+  .project-content .diamond-easy-clip-grid video {
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (min-width: 768px) {
+    .project-content .diamond-easy-clip-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
   .project-content .diamond-easy-media {
     margin: 1.75rem 0 2.75rem;
     overflow: hidden;

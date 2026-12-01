@@ -18,21 +18,39 @@ const { src, poster, label, caption } = Astro.props;
     playsinline
     loop
     controls
-    preload="metadata"
+    preload="none"
   ></video>
   <figcaption>{caption}</figcaption>
 </figure>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!reduceMotion.matches) {
-    document.querySelectorAll<HTMLVideoElement>('video[data-gameplay-loop]').forEach((video) => {
-      video.defaultMuted = true;
-      video.muted = true;
-      video.autoplay = true;
-      void video.play().catch(() => {
-        // Browser playback policies may require a tap. Native controls remain available.
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-gameplay-loop]');
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    const visible = new WeakSet<HTMLVideoElement>();
+    const userPaused = new WeakSet<HTMLVideoElement>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          visible.add(video);
+          if (!reduceMotion.matches && !userPaused.has(video)) {
+            video.defaultMuted = true;
+            video.muted = true;
+            void video.play().catch(() => {
+              // Native controls remain available when the browser requires a tap.
+            });
+          }
+        } else if (visible.delete(video)) {
+          video.pause();
+        }
+      }
+    }, { threshold: 0.25 });
+    videos.forEach((video) => {
+      video.addEventListener('pause', () => {
+        if (visible.has(video)) userPaused.add(video);
       });
+      observer.observe(video);
     });
   }
 </script>
