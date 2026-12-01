@@ -128,15 +128,6 @@ const detailItems: { label: string; value: string }[] = [
         {hasPressKit && <a class="underline underline-offset-4" href={`/projects/${project.slug}/press-kit/`}>Press kit</a>}
         {hasPressKit && <a class="underline underline-offset-4" href={`/projects/${project.slug}/privacy-policy/`}>Privacy policy</a>}
       </div>
-      {(data.techStack?.length || data.tags?.length) && (
-        <details class="mx-auto mt-6 max-w-5xl rounded-xl border border-slate-300 p-4 dark:border-slate-700">
-          <summary class="cursor-pointer font-bold text-slate-950 dark:text-white">Development details</summary>
-          <dl class="mt-4 space-y-3">
-            {data.techStack?.length && <div><dt class="font-semibold">Tech stack</dt><dd>{data.techStack.join(', ')}</dd></div>}
-            {data.tags?.length && <div><dt class="font-semibold">Tags</dt><dd>{data.tags.join(', ')}</dd></div>}
-          </dl>
-        </details>
-      )}
     </section>
   ) : (
   <section class="relative px-4 py-12 sm:px-6 sm:py-16">
@@ -147,24 +138,6 @@ const detailItems: { label: string; value: string }[] = [
             <h2>Platforms</h2>
             <div class="project-chip-row">
               {data.platforms.map((platform) => <span>{platform}</span>)}
-            </div>
-          </div>
-        ) : null}
-
-        {data.techStack?.length ? (
-          <div>
-            <h2>Tech stack</h2>
-            <div class="project-chip-row">
-              {data.techStack.map((tech) => <span>{tech}</span>)}
-            </div>
-          </div>
-        ) : null}
-
-        {data.tags?.length ? (
-          <div>
-            <h2>Tags</h2>
-            <div class="project-chip-row">
-              {data.tags.map((tag) => <span>{tag}</span>)}
             </div>
           </div>
         ) : null}
