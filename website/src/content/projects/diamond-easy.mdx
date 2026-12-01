@@ -33,15 +33,20 @@ links:
     external: true
 ---
 
-import fullArtVideo from '@/assets/images/diamond-easy/full art.mp4?url';
-import singleDotVideo from '@/assets/images/diamond-easy/paint one dot at a time.mp4?url';
+import browseVideo from '@/assets/images/diamond-easy/browse-artwork.mp4?url';
+import colourVideo from '@/assets/images/diamond-easy/choose-colours.mp4?url';
+import finishVideo from '@/assets/images/diamond-easy/completed-artwork.mp4?url';
+import refillVideo from '@/assets/images/diamond-easy/manual-refill.mp4?url';
 import GameplayLoop from '@/components/ui/GameplayLoop.astro';
 
 ## Make something sparkle
 
 Pick an artwork from the gallery, grab your pen and choose a colour. The canvas shows you where the next diamonds go. Place a few to unwind or keep going until you can step back and see the whole picture. No timer, no score to beat.
 
-<GameplayLoop src={singleDotVideo} poster="/media/diamond-easy/press/diamond-easy-blue-gem-placement.jpg" label="Placing diamonds onto a partly finished artwork" caption="Choose a colour and place the next diamond." />
+<div className="diamond-easy-clip-grid">
+  <GameplayLoop src={colourVideo} poster="/media/diamond-easy/press/diamond-easy-colour-tray.jpg" label="Choosing a colour from the diamond tray" caption="Pick a colour from the tray." />
+  <GameplayLoop src={refillVideo} poster="/media/diamond-easy/press/diamond-easy-blue-gem-placement.jpg" label="Picking up and placing individual diamonds in Refill mode" caption="Pick up and place individual gems in Refill." />
+</div>
 
 ## Three ways to paint
 
@@ -53,7 +58,10 @@ Pick an artwork from the gallery, grab your pen and choose a colour. The canvas 
 
 Start with a small design or spend longer on a detailed piece. The gallery includes bright animals and landscapes, and the parrot on the cover is one of the designs. Use your hands or controllers, and move or tilt the canvas until it feels comfortable.
 
-<GameplayLoop src={fullArtVideo} poster="/media/diamond-easy/press/diamond-easy-finished-desert-artwork.jpg" label="A completed Diamond Easy artwork in the studio" caption="Step back to see the finished piece." />
+<div className="diamond-easy-clip-grid">
+  <GameplayLoop src={browseVideo} poster="/media/diamond-easy/press/diamond-easy-artwork-gallery.jpg" label="Browsing the Diamond Easy artwork gallery" caption="Browse the artwork and choose a difficulty." />
+  <GameplayLoop src={finishVideo} poster="/media/diamond-easy/press/diamond-easy-finished-desert-artwork.jpg" label="Revealing a finished Diamond Easy painting" caption="Step back to see the finished artwork." />
+</div>
 
 ## Early Access is coming soon
 
