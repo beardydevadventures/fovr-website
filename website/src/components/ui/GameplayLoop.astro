@@ -1,0 +1,38 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  caption: string;
+}
+const { src, poster, label, caption } = Astro.props;
+---
+
+<figure class="diamond-easy-media">
+  <video
+    src={src}
+    poster={poster}
+    aria-label={label}
+    data-gameplay-loop
+    muted
+    playsinline
+    loop
+    controls
+    preload="metadata"
+  ></video>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduceMotion.matches) {
+    document.querySelectorAll<HTMLVideoElement>('video[data-gameplay-loop]').forEach((video) => {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.autoplay = true;
+      void video.play().catch(() => {
+        // Browser playback policies may require a tap. Native controls remain available.
+      });
+    });
+  }
+</script>
