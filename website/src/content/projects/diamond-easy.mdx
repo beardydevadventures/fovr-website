@@ -35,17 +35,26 @@ links:
 
 import fullArtVideo from '@/assets/images/diamond-easy/full art.mp4?url';
 import singleDotVideo from '@/assets/images/diamond-easy/paint one dot at a time.mp4?url';
+import GameplayLoop from '@/components/ui/GameplayLoop.astro';
 
 ## Make something sparkle
 
-Pick up the pen with your hands or controllers, choose a colour and place each diamond on the canvas. Start with a quick design or settle into a bigger artwork.
+Pick an artwork from the gallery, grab your pen and choose a colour. The canvas shows you where the next diamonds go. Place a few to unwind or keep going until you can step back and see the whole picture. No timer, no score to beat.
 
-<figure className="diamond-easy-media">
-  <video src={singleDotVideo} playsInline controls preload="none" aria-label="Placing a single diamond onto the artwork" />
-  <figcaption>Place diamonds one at a time.</figcaption>
-</figure>
+<GameplayLoop src={singleDotVideo} poster="/media/diamond-easy/press/diamond-easy-blue-gem-placement.jpg" label="Placing diamonds onto a partly finished artwork" caption="Choose a colour and place the next diamond." />
 
-<figure className="diamond-easy-media">
-  <video src={fullArtVideo} playsInline controls preload="none" aria-label="A completed Diamond Easy artwork" />
-  <figcaption>Step back and see your finished artwork.</figcaption>
-</figure>
+## Three ways to paint
+
+- **Refill:** Pick up a fresh diamond for each placement, like using a diamond pen in real life.
+- **Continuous:** Pick a colour once and keep placing diamonds of that colour until you're ready to switch.
+- **Auto:** Let the game select the right colour while you focus on filling the canvas.
+
+## Find an artwork worth finishing
+
+Start with a small design or spend longer on a detailed piece. The gallery includes bright animals and landscapes, and the parrot on the cover is one of the designs. Use your hands or controllers, and move or tilt the canvas until it feels comfortable.
+
+<GameplayLoop src={fullArtVideo} poster="/media/diamond-easy/press/diamond-easy-finished-desert-artwork.jpg" label="A completed Diamond Easy artwork in the studio" caption="Step back to see the finished piece." />
+
+## Early Access is coming soon
+
+We're getting Diamond Easy ready for its first release. [Wishlist it on Meta Quest](https://www.meta.com/en-gb/experiences/diamond-easy/1007485185105718/) or [read the Early Access update](/updates/diamond-easy-getting-ready-for-early-access/) for a closer look at the new cover and gameplay.
