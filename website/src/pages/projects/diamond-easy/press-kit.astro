@@ -2,6 +2,21 @@
 import Layout from '@/layouts/PageLayout.astro';
 import type { MetaData } from '@/types';
 
+const mediaBase = '/media/diamond-easy/press';
+const images = [
+  { file: 'diamond-easy-key-art.jpg', title: 'Landscape key art', width: 2560, height: 1440, alt: 'Diamond Easy wordmark next to a bright parrot artwork' },
+  { file: 'diamond-easy-square-art.jpg', title: 'Square key art', width: 1440, height: 1440, alt: 'Square Diamond Easy parrot cover art' },
+  { file: 'diamond-easy-portrait-art.jpg', title: 'Portrait key art', width: 1008, height: 1440, alt: 'Portrait Diamond Easy parrot cover art' },
+  { file: 'diamond-easy-app-icon.png', title: 'App icon', width: 512, height: 512, alt: 'Diamond Easy app icon with the title and parrot' },
+];
+const screenshots = [
+  { file: 'diamond-easy-cactus-sparkle.jpg', title: 'Placing gems on the cactus', alt: 'The blue painting pen places gems with a sparkle on a cactus canvas' },
+  { file: 'diamond-easy-blue-gem-placement.jpg', title: 'Diamond placement close-up', alt: 'The pen placing blue gems on a partly completed artwork' },
+  { file: 'diamond-easy-colour-tray.jpg', title: 'Choosing a colour', alt: 'The in-game tray holds different coloured diamonds beside the artwork' },
+  { file: 'diamond-easy-finished-desert-artwork.jpg', title: 'Finished desert artwork', alt: 'Completed desert diamond painting with a cactus and orange sun' },
+  { file: 'diamond-easy-artwork-gallery.jpg', title: 'Artwork gallery', alt: 'The in-game artwork gallery displays colourful designs to choose from' },
+];
+
 const metadata = {
   title: 'Diamond Easy Press Kit | FoVR',
   ignoreTitleTemplate: true,
@@ -22,7 +37,7 @@ const metadata = {
         <dt><strong>Location</strong></dt><dd>Brisbane, Queensland, Australia</dd>
         <dt><strong>Platform</strong></dt><dd>Meta Quest</dd>
         <dt><strong>Genre</strong></dt><dd>Relaxing creative VR game</dd>
-        <dt><strong>Status</strong></dt><dd>In development</dd>
+        <dt><strong>Status</strong></dt><dd>Early Access coming soon</dd>
         <dt><strong>Input</strong></dt><dd>Hands or controllers</dd>
       </dl>
 
@@ -38,14 +53,54 @@ const metadata = {
         <li>Tactile diamond placement designed for VR.</li>
         <li>Quick designs and larger, detailed artworks.</li>
         <li>A comfortable, adjustable creative workspace.</li>
+        <li>Three placement modes: Refill, Continuous and Auto.</li>
         <li>Support for hands and controllers.</li>
         <li>A relaxed experience without timers or pressure.</li>
       </ul>
 
-      <h2>Assets</h2>
-      <div class="rounded-3xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center dark:border-slate-600 dark:bg-slate-900">
-        <strong>Press asset pack coming soon</strong>
-        <p class="mb-0">Logo files, key art and screenshots will be added here when approved assets are available.</p>
+      <h2>Press downloads</h2>
+      <p>Download the key art, app icon and five gameplay screenshots for coverage. Please credit FoVR Interactive / Diamond Easy.</p>
+      <p class="not-prose flex flex-wrap items-center gap-4">
+        <a
+          href={mediaBase + '/diamond-easy-press-assets.zip'}
+          download
+          class="inline-flex items-center rounded-xl bg-fuchsia-700 px-5 py-3 font-semibold text-white hover:bg-fuchsia-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-700"
+        >Download press assets (ZIP)</a>
+        <a href={mediaBase + '/diamond-easy-trailer.mp4'} download class="font-semibold underline">Download trailer (MP4)</a>
+      </p>
+
+      <h3>Gameplay trailer</h3>
+      <video
+        aria-label="Diamond Easy gameplay trailer"
+        controls
+        playsinline
+        preload="none"
+        poster={mediaBase + '/diamond-easy-key-art.jpg'}
+        class="aspect-video w-full rounded-2xl bg-slate-950"
+      >
+        <source src={mediaBase + '/diamond-easy-trailer.mp4'} type="video/mp4" />
+        <a href={mediaBase + '/diamond-easy-trailer.mp4'}>Download the gameplay trailer</a>
+      </video>
+      <p class="text-sm">Gameplay footage with in-game sound and no spoken dialogue.</p>
+
+      <h3>Key art and app icon</h3>
+      <div class="not-prose grid gap-4 sm:grid-cols-2">
+        {images.map(({ file, title, width, height, alt }) => (
+          <a href={mediaBase + '/' + file} download class="block overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 hover:border-fuchsia-400 dark:border-slate-700 dark:bg-slate-900">
+            <img src={mediaBase + '/' + file} width={width} height={height} alt={alt} loading="lazy" decoding="async" class="aspect-video w-full object-contain" />
+            <span class="block px-4 py-3 text-sm font-semibold">{title} <span class="font-normal">({width} × {height})</span></span>
+          </a>
+        ))}
+      </div>
+
+      <h3>Gameplay screenshots</h3>
+      <div class="not-prose grid gap-4 sm:grid-cols-2">
+        {screenshots.map(({ file, title, alt }) => (
+          <a href={mediaBase + '/' + file} download class="block overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 hover:border-fuchsia-400 dark:border-slate-700 dark:bg-slate-900">
+            <img src={mediaBase + '/' + file} width="2560" height="1440" alt={alt} loading="lazy" decoding="async" class="aspect-video w-full object-contain" />
+            <span class="block px-4 py-3 text-sm font-semibold">{title}</span>
+          </a>
+        ))}
       </div>
 
       <h2>Approved tagline</h2>
@@ -58,7 +113,6 @@ const metadata = {
       <ul>
         <li><a href="/projects/diamond-easy">Diamond Easy product page</a></li>
         <li><a href="https://www.meta.com/en-gb/experiences/diamond-easy/1007485185105718/" target="_blank" rel="noreferrer">Meta Quest Store page</a></li>
-        <li><a href="https://youtu.be/XP6k4hg4RMU" target="_blank" rel="noreferrer">Diamond Easy official trailer</a></li>
         <li><a href="/projects/diamond-easy/privacy-policy">Diamond Easy Privacy Policy</a></li>
       </ul>
     </div>
