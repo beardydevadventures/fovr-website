@@ -24,7 +24,7 @@ const whenExternalScripts = (items = []) =>
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
 export default defineConfig({
-  site: 'https://www.fovrinteractive.net',
+  site: 'https://fovrinteractive.net',
   output: 'static',
 
   integrations: [
