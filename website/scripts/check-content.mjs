@@ -14,17 +14,28 @@ const catalogueCopy = JSON.parse(await read('src/data/site/experiences.json'));
 assert(home.includes(copy.text.we_make_experiences), 'Homepage must render editable headline');
 assert(home.includes(`/embed/${copy.reel.youtubeId}?`), 'Homepage must render configured reel');
 assert(home.includes('Diamond Easy</h2>') && home.includes('Play now</h2>'));
-assert(home.indexOf('Diamond Easy</h2>') < home.indexOf('Play now</h2>'), 'Upcoming feature must precede releases');
+assert(home.indexOf('Diamond Easy</h2>') < home.indexOf('Play now</h2>'), 'Featured project must precede the Play now grid');
 assert(!home.includes('What we create') && !home.includes('How FoVR works'));
-assert(!catalogue.includes('studio projects</span>') && catalogue.includes('/projects/#in-development'));
-assert(home.includes(copy.featured.eyebrow), 'Diamond Easy must be labelled upcoming');
-assert(!home.includes('experiences/diamond-easy/1007485185105718'), 'Upcoming feature must not imply a store release');
+assert(!catalogue.includes('studio projects</span>'));
+assert(home.includes(copy.featured.eyebrow) && copy.featured.eyebrow === 'Out now in Early Access');
+assert(!copy.released.slugs.includes('diamond-easy'), 'Do not duplicate the featured game in the homepage grid');
 for (const slug of copy.released.slugs) assert(home.includes(`/projects/${slug}`));
-for (const group of catalogueCopy.groups) assert(catalogue.includes(`id="${group.id}"`));
-const playNow = catalogue.slice(catalogue.indexOf('id="play-now"'), catalogue.indexOf('id="in-development"'));
-const development = catalogue.slice(catalogue.indexOf('id="in-development"'), catalogue.indexOf('id="labs"'));
+const groupStart = (id) => catalogue.indexOf(`id="${id}"`);
+for (const group of catalogueCopy.groups.filter(({ id }) => id !== 'in-development')) assert(groupStart(group.id) >= 0);
+const developmentStart = groupStart('in-development');
+const labsStart = groupStart('labs');
+const playNow = catalogue.slice(groupStart('play-now'), developmentStart < 0 ? labsStart : developmentStart);
+if (developmentStart >= 0) assert(!catalogue.slice(developmentStart, labsStart).includes('Diamond Easy'));
+else assert(!catalogue.includes('#in-development'), 'No links to an empty development section');
 assert(playNow.includes('valve-tutorial') && playNow.includes('store.steampowered.com'));
-assert(development.includes('Diamond Easy') && !development.includes('www.meta.com/en-gb/experiences/diamond-easy'));
+const diamondStore = 'https://www.meta.com/en-gb/experiences/diamond-easy/1007485185105718/';
+assert(playNow.includes('Diamond Easy') && playNow.includes(diamondStore), 'Released Diamond Easy card must link to its Meta listing');
+const diamond = await read('dist/projects/diamond-easy/index.html');
+const press = await read('dist/projects/diamond-easy/press-kit/index.html');
+for (const page of [diamond, press]) {
+  assert(page.includes('Available now in Early Access') && page.includes(diamondStore));
+  assert(!/Early Access (?:is )?coming soon/i.test(page));
+}
 assert(legacy.includes('noindex') && !sitemap.includes('/services/'));
 const contact = await read('dist/contact/index.html');
 assert(contact.includes('Player support') && !contact.includes('name="company"') && contact.includes('https://formspree.io/f/xnneraoa'));
@@ -42,7 +53,10 @@ const playerPages = ['diamond-easy', 'smash-room', 'forge-of-elements'].map((slu
 for (const route of playerPages) {
   const page = await read(`dist/${route}`);
   assert(page.includes('href="#trailer"') && page.includes('id="trailer"') && page.includes('View on Meta Quest'));
-  assert(page.indexOf('id="trailer"') < page.indexOf('Development details'));
+  const trailer = page.indexOf('id="trailer"');
+  const details = page.indexOf('Development details');
+  assert(page.indexOf('href="#trailer"') < trailer, 'Trailer CTA must precede its target');
+  if (details >= 0) assert(trailer < details, 'Trailer must precede development details when shown');
 }
 assert(home.includes('href="/updates"'), 'Updates must be reachable from the home page');
 assert(updates.includes('href="/updates/rss.xml"') && /\/updates\/?<\/loc>/.test(sitemap), 'Updates must expose a feed and appear in the sitemap');

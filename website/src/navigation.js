@@ -39,7 +39,6 @@ export const footerData = {
     {
       title: 'Explore',
       links: [
-        { text: 'Experiences in development', href: '/projects/#in-development' },
         { text: 'FoVR Labs', href: '/projects/#labs' },
         { text: 'Updates', href: '/updates' },
       ],
