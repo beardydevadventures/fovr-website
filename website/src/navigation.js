@@ -55,6 +55,7 @@ export const footerData = {
     { text: 'Terms', href: getPermalink('/terms') },
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
     { text: 'Diamond Easy Privacy', href: '/projects/diamond-easy/privacy-policy' },
+    { text: 'While It Rains Privacy', href: '/projects/while-it-rains/privacy-policy/' },
   ],
   socialLinks: [
     { ariaLabel: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/fovr.interactive' },

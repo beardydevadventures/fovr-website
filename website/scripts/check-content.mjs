@@ -49,6 +49,21 @@ for (const slug of projectRoutes) {
   assert(contact.includes(`data-slug="${slug}"`), `Missing experience option for ${slug}`);
 }
 assert(contact.includes('name="project"') && contact.includes('Experience (optional)') && contact.includes('General enquiry'));
+const rain = await read('dist/projects/while-it-rains/index.html');
+const rainPrivacy = await read('dist/projects/while-it-rains/privacy-policy/index.html');
+assert(developmentStart >= 0 && catalogue.slice(developmentStart, labsStart).includes('/projects/while-it-rains'), 'While It Rains must appear in the development catalogue');
+assert(!playNow.includes('/projects/while-it-rains'), 'Do not present unreleased While It Rains as playable');
+assert(rain.includes('Coming soon to Meta Quest') && rain.includes('Z95c_NDscqU') && rain.includes('id="trailer"'));
+assert(rain.includes('href="#trailer"') && rain.includes('href="/projects/while-it-rains/privacy-policy/"'));
+assert((rain.match(/data-gameplay-loop/g) ?? []).length === 2, 'Both gameplay clips must render');
+for (const [, asset] of rain.matchAll(/(?:src|poster)="(\/_astro\/[^"?]+\.(?:mp4|jpg))"/g)) {
+  await access(new URL(`../dist${asset}`, import.meta.url));
+}
+assert(rainPrivacy.includes('While It Rains') && rainPrivacy.includes('id="data-deletion"') && rainPrivacy.includes('free of charge, regardless of where they live'));
+assert(rainPrivacy.includes('contact@fovrinteractive.net') && rainPrivacy.includes('href="/projects/while-it-rains/"'));
+for (const route of ['/projects/while-it-rains/', '/projects/while-it-rains/privacy-policy/']) {
+  assert(sitemap.includes(route), `Missing ${route} from sitemap`);
+}
 const playerPages = ['diamond-easy', 'smash-room', 'forge-of-elements'].map((slug) => `projects/${slug}/index.html`);
 for (const route of playerPages) {
   const page = await read(`dist/${route}`);

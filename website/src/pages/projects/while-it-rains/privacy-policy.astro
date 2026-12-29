@@ -1,0 +1,62 @@
+---
+import Layout from '@/layouts/PageLayout.astro';
+import type { MetaData } from '@/types';
+
+const metadata = {
+  title: 'While It Rains Privacy Policy | FoVR',
+  ignoreTitleTemplate: true,
+  description: 'Privacy information for While It Rains, the relaxing VR experience from FoVR Interactive.',
+} satisfies MetaData;
+---
+
+<Layout metadata={metadata}>
+  <article class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
+    <p class="text-sm font-bold uppercase tracking-widest text-fuchsia-700 dark:text-fuchsia-300">While It Rains</p>
+    <h1 class="mt-3 text-4xl font-black tracking-tight text-slate-950 dark:text-white md:text-5xl">Privacy Policy</h1>
+    <p class="mt-4 text-slate-600 dark:text-slate-300"><strong>Last updated: 29 December 2026</strong></p>
+
+    <div class="mt-10 prose prose-lg max-w-none prose-slate dark:prose-invert prose-headings:font-black prose-headings:tracking-tight prose-a:text-fuchsia-700 dark:prose-a:text-fuchsia-300">
+      <p>This policy explains how FoVR Interactive, based in Brisbane, Queensland, Australia, handles information in <strong>While It Rains</strong>, a relaxing virtual reality experience for Meta Quest. It does not require a separate FoVR account.</p>
+
+      <h2>Information processed by the app</h2>
+      <ul>
+        <li><strong>VR interaction data:</strong> Headset position and movement, hand tracking and controller input are processed in real time to display the virtual environment and enable interaction with the rain experience. The game's weather and interactions do not record those movements or send them to FoVR servers.</li>
+        <li><strong>Meta platform data:</strong> The app uses the Meta Platform SDK to check whether your current Meta account is entitled to use the app. When you start your first rainstorm, it checks and updates the achievement associated with your Meta account. The information processed includes entitlement status, achievement name and whether the achievement has been unlocked. Meta maintains the association with your account. The rain experience does not request your username, profile photo, email address or payment-card details.</li>
+        <li><strong>Local data:</strong> The weather state and achievement status used during a session are processed on your headset. The app does not create a separate FoVR account or online save; Meta stores the platform achievement record. Your headset may maintain app settings and technical logs.</li>
+      </ul>
+
+      <h2>Device permissions</h2>
+      <p>The app uses headset tracking, optional hand tracking, controller input, audio playback and network access for Meta platform services. Its current Android build also declares permissions for spatial anchors, scene information, approximate and precise location, microphone, Bluetooth and audio settings through the bundled XR and platform components. Scene permission may be requested during startup by the headset integration.</p>
+      <p>The rain simulation takes place in a fully virtual environment. It does not intentionally obtain your geographic location, record microphone audio, capture passthrough camera footage, save room scans or upload such information to FoVR. Declaring a permission does not itself mean that information is collected. You can review and manage permissions through your headset's privacy and app settings.</p>
+
+      <h2>Third-party platform and diagnostics</h2>
+      <p>Meta provides headset tracking, account, store, entitlement and achievement services. It may process device identifiers, account and network information, technical diagnostics and platform usage under its own policies. See <a href="https://www.meta.com/privacy/policy/" target="_blank" rel="noreferrer">Meta's Privacy Policy</a> and its <a href="https://www.meta.com/legal/privacy-policy/" target="_blank" rel="noreferrer">supplemental devices privacy policy</a>.</p>
+      <p>The app is built using Unity and Meta XR software. Their runtime and platform components may process technical or diagnostic data, such as device model, operating system, application identifier, network information, and errors, to operate reliably and diagnose issues. FoVR has not implemented a separate in-game advertising or player-behaviour analytics service. For Unity's own processing, see the <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noreferrer">Unity Game Player and App User Privacy Policy</a>.</p>
+
+      <h2>Support and the FoVR website</h2>
+      <p>If you contact FoVR, we receive the information you choose to provide, including your email address, message and any relevant details you supply. We use it to respond, investigate technical problems and handle privacy requests. Our website, including the trailer, uses separate website analytics and may use third-party video services. See our <a href="/privacy/">website privacy policy</a> and, for YouTube, <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google's Privacy Policy</a>.</p>
+
+      <h2>Disclosure, retention and security</h2>
+      <p>Information needed for the entitlement and achievement features is processed through Meta. We use necessary email and website service providers to operate our support and website. These providers may process data outside Australia, including in the United States. FoVR does not sell personal information or use device tracking information for targeted advertising. We may disclose information if legally required.</p>
+      <p>We retain support correspondence only for as long as reasonably necessary for support, privacy requests, legal or security purposes. FoVR does not retain records of your headset movements or room scans on FoVR servers. Platform records and device logs are subject to the platform's own retention practices. We use reasonable safeguards for information we hold, but no system is completely secure.</p>
+
+      <h2>Children's privacy</h2>
+      <p>Meta account age requirements and parental controls apply. FoVR does not knowingly collect personal information directly from children through the rain experience. Parents and guardians can contact us if they believe a child has sent personal information to FoVR.</p>
+
+      <h2 id="data-deletion">Access, correction and data deletion</h2>
+      <p><strong>Every While It Rains user can request deletion of user data collected or stored by FoVR, free of charge, regardless of where they live.</strong> You do not need a FoVR account to request this.</p>
+      <ol>
+        <li>Email <a href="mailto:contact@fovrinteractive.net?subject=While%20It%20Rains%20data%20deletion%20request">contact@fovrinteractive.net</a> with the subject <strong>While It Rains data deletion request</strong>.</li>
+        <li>Tell us which data you want deleted, or ask us to delete all data we hold about you relating to the app. Include the email address you used for any previous support contact and enough information to identify your request. Do not send passwords or payment-card details.</li>
+        <li>We will review the request, ask only for information reasonably necessary to verify it, and confirm the outcome. If FoVR holds no matching information, we will tell you.</li>
+      </ol>
+      <p>We will delete requested data held by FoVR unless we need to retain it to comply with legal obligations or establish, exercise or defend a legal claim. If we cannot delete particular information, we will explain the reason and retain it only for as long as necessary. You can also use this process to request access to or correction of personal information FoVR holds about you.</p>
+      <p>FoVR cannot remotely delete data stored only on your headset. You can manage local app data in your headset's app or storage settings. Meta controls the entitlement, platform achievement and other Meta account records independently. For information held by Meta, use the account and privacy controls described in <a href="https://www.meta.com/privacy/policy/">Meta's Privacy Policy</a>. For information held independently by Unity, refer to its privacy policy above. You can still ask FoVR to delete any related data that we hold.</p>
+
+      <h2>Questions, complaints and changes</h2>
+      <p>Contact <a href="mailto:contact@fovrinteractive.net">contact@fovrinteractive.net</a> for privacy questions, access or correction requests, or complaints. We will review your complaint and respond. If you are in Australia and remain concerned, you may contact the <a href="https://www.oaic.gov.au/privacy/privacy-complaints" target="_blank" rel="noreferrer">Office of the Australian Information Commissioner</a>.</p>
+      <p>We may update this policy as features or data practices change. The current version and the date of the latest update will remain available here.</p>
+      <p><a href="/projects/while-it-rains/">Return to While It Rains</a></p>
+    </div>
+  </article>
+</Layout>

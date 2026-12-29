@@ -22,8 +22,9 @@ const { project } = Astro.props as { project: ProjectEntry };
 const { Content } = await project.render();
 const data = project.data;
 const isDiamondEasy = project.slug === 'diamond-easy';
-const isPlayerPage = ['diamond-easy', 'smash-room', 'forge-of-elements'].includes(project.slug);
+const isPlayerPage = ['diamond-easy', 'smash-room', 'forge-of-elements', 'while-it-rains'].includes(project.slug);
 const hasPressKit = ['diamond-easy', 'forge-of-elements'].includes(project.slug);
+const hasPrivacyPolicy = hasPressKit || project.slug === 'while-it-rains';
 
 
 const metadata = {
@@ -86,11 +87,11 @@ const detailItems: { label: string; value: string }[] = [
 
       <div class:list={['project-hero-card', isPlayerPage && 'player-hero-card']}>
         <Image
-          class={isDiamondEasy ? 'aspect-video w-full object-cover' : 'h-full w-full object-contain p-6'}
+          class={isDiamondEasy || project.slug === 'while-it-rains' ? 'aspect-video w-full object-cover' : 'h-full w-full object-contain p-6'}
           src={data.cover.src}
           alt={data.cover.alt}
           width={1280}
-          height={900}
+          height={project.slug === 'while-it-rains' ? 720 : 900}
           loading="eager"
         />
       </div>
@@ -126,7 +127,7 @@ const detailItems: { label: string; value: string }[] = [
       <div class="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-cyan-800 dark:text-cyan-200">
         <a class="underline underline-offset-4" href="/projects/">All experiences</a>
         {hasPressKit && <a class="underline underline-offset-4" href={`/projects/${project.slug}/press-kit/`}>Press kit</a>}
-        {hasPressKit && <a class="underline underline-offset-4" href={`/projects/${project.slug}/privacy-policy/`}>Privacy policy</a>}
+        {hasPrivacyPolicy && <a class="underline underline-offset-4" href={`/projects/${project.slug}/privacy-policy/`}>Privacy policy</a>}
       </div>
     </section>
   ) : (
