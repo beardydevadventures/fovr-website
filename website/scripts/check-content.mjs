@@ -41,7 +41,7 @@ const contact = await read('dist/contact/index.html');
 assert(contact.includes('Player support') && !contact.includes('name="company"') && contact.includes('https://formspree.io/f/xnneraoa'));
 const projectRoutes = (await readdir(new URL('../dist/projects/', import.meta.url), { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name);
+  .map((entry) => entry.name).filter((slug) => slug !== 'rubiks-cube-mr-solver');
 for (const slug of projectRoutes) {
   const page = await read(`dist/projects/${slug}/index.html`);
   assert(page.includes(`href="/contact/?project=${slug}#contact"`), `Missing contextual contact link for ${slug}`);
@@ -64,17 +64,24 @@ assert(rainPrivacy.includes('contact@fovrinteractive.net') && rainPrivacy.includ
 for (const route of ['/projects/while-it-rains/', '/projects/while-it-rains/privacy-policy/']) {
   assert(sitemap.includes(route), `Missing ${route} from sitemap`);
 }
-const cube = await read('dist/projects/rubiks-cube-mr-solver/index.html');
-const cubePrivacy = await read('dist/projects/rubiks-cube-mr-solver/privacy-policy/index.html');
-assert(developmentStart >= 0 && catalogue.slice(developmentStart, labsStart).includes('/projects/rubiks-cube-mr-solver'), '3×3 Cube Solver must appear under In development');
-assert(!playNow.includes('/projects/rubiks-cube-mr-solver'), 'Do not present an unreleased app as playable');
+const legacyCube = await read('dist/projects/rubiks-cube-mr-solver/index.html');
+const legacyCubePrivacy = await read('dist/projects/rubiks-cube-mr-solver/privacy-policy/index.html');
+for (const [page, url] of [[legacyCube, '/projects/3x3-cube-solver/'], [legacyCubePrivacy, '/projects/3x3-cube-solver/privacy-policy/']]) {
+  assert(page.includes('http-equiv="refresh"') && page.includes(url) && page.includes('noindex'), 'Old cube links must redirect to canonical pages');
+}
+assert(!sitemap.includes('/projects/rubiks-cube-mr-solver/'), 'Legacy cube URLs must be excluded from sitemap');
+const cube = await read('dist/projects/3x3-cube-solver/index.html');
+const cubePrivacy = await read('dist/projects/3x3-cube-solver/privacy-policy/index.html');
+assert(developmentStart >= 0 && catalogue.slice(developmentStart, labsStart).includes('/projects/3x3-cube-solver'), '3×3 Cube Solver must appear under In development');
+assert(!playNow.includes('/projects/3x3-cube-solver'), 'Do not present an unreleased app as playable');
 assert(cube.includes('3×3 Cube Solver') && cube.includes('AETYkB5qiBI') && cube.includes('Coming soon to Meta Quest'));
-assert(cube.includes('href="#trailer"') && cube.includes('href="/projects/rubiks-cube-mr-solver/privacy-policy/"'));
+assert(cube.includes('href="#trailer"') && cube.includes('href="/projects/3x3-cube-solver/privacy-policy/"'));
 assert((cube.match(/data-gameplay-loop/g) ?? []).length === 2, 'Both cube gameplay clips must render');
+assert((cube.match(/<video[^>]*autoplay[^>]*>/g) ?? []).length === 2, 'Both cube clips must have native autoplay');
 for (const [, asset] of cube.matchAll(/(?:src|poster)="(\/_astro\/[^"?]+\.(?:mp4|jpg))"/g)) await access(new URL(`../dist${asset}`, import.meta.url));
 assert(cubePrivacy.includes('id="data-deletion"') && cubePrivacy.includes('free of charge, regardless of where they live'));
-assert(cubePrivacy.includes('contact@fovrinteractive.net') && cubePrivacy.includes('href="/projects/rubiks-cube-mr-solver/"'));
-for (const route of ['/projects/rubiks-cube-mr-solver/', '/projects/rubiks-cube-mr-solver/privacy-policy/']) assert(sitemap.includes(route), `Missing ${route} from sitemap`);
+assert(cubePrivacy.includes('contact@fovrinteractive.net') && cubePrivacy.includes('href="/projects/3x3-cube-solver/"'));
+for (const route of ['/projects/3x3-cube-solver/', '/projects/3x3-cube-solver/privacy-policy/']) assert(sitemap.includes(route), `Missing ${route} from sitemap`);
 const playerPages = ['diamond-easy', 'smash-room', 'forge-of-elements'].map((slug) => `projects/${slug}/index.html`);
 for (const route of playerPages) {
   const page = await read(`dist/${route}`);

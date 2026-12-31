@@ -14,11 +14,12 @@ const { src, poster, label, caption } = Astro.props;
     poster={poster}
     aria-label={label}
     data-gameplay-loop
+    autoplay
     muted
     playsinline
     loop
     controls
-    preload="none"
+    preload="metadata"
   ></video>
   <figcaption>{caption}</figcaption>
 </figure>
@@ -26,31 +27,52 @@ const { src, poster, label, caption } = Astro.props;
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-gameplay-loop]');
-  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
-    const visible = new WeakSet<HTMLVideoElement>();
-    const userPaused = new WeakSet<HTMLVideoElement>();
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) {
-          visible.add(video);
-          if (!reduceMotion.matches && !userPaused.has(video)) {
-            video.defaultMuted = true;
-            video.muted = true;
-            void video.play().catch(() => {
-              // Native controls remain available when the browser requires a tap.
-            });
-          }
-        } else if (visible.delete(video)) {
+
+  videos.forEach((video) => {
+    video.defaultMuted = true;
+    video.muted = true;
+    if (reduceMotion.matches) {
+      video.autoplay = false;
+      video.pause();
+    }
+
+    let visible = false;
+    let userPaused = false;
+    const autoplay = () => {
+      if (!visible || reduceMotion.matches || userPaused) return;
+      video.autoplay = true;
+      video.defaultMuted = true;
+      video.muted = true;
+      void video.play().catch(() => {
+        // Native controls remain available if autoplay is blocked.
+      });
+    };
+
+    video.addEventListener('pause', () => {
+      if (visible && video.autoplay && !reduceMotion.matches) userPaused = true;
+    });
+    video.addEventListener('play', () => { userPaused = false; });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+        if (visible) autoplay();
+        else {
+          video.autoplay = false;
           video.pause();
         }
-      }
-    }, { threshold: 0.25 });
-    videos.forEach((video) => {
-      video.addEventListener('pause', () => {
-        if (visible.has(video)) userPaused.add(video);
-      });
+      }, { threshold: [0, 0.25] });
       observer.observe(video);
+    } else {
+      visible = true;
+      autoplay();
+    }
+
+    reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) {
+        video.autoplay = false;
+        video.pause();
+      } else autoplay();
     });
-  }
+  });
 </script>

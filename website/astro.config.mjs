@@ -32,7 +32,7 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
-      filter: (page) => new URL(page).pathname.replace(/\/$/, '') !== '/services',
+      filter: (page) => !['/services', '/projects/rubiks-cube-mr-solver', '/projects/rubiks-cube-mr-solver/privacy-policy'].includes(new URL(page).pathname.replace(/\/$/, '')),
     }),
     mdx(),
     icon({
