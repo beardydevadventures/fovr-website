@@ -56,6 +56,7 @@ export const footerData = {
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
     { text: 'Diamond Easy Privacy', href: '/projects/diamond-easy/privacy-policy' },
     { text: 'While It Rains Privacy', href: '/projects/while-it-rains/privacy-policy/' },
+    { text: '3×3 Cube Solver Privacy', href: '/projects/rubiks-cube-mr-solver/privacy-policy/' },
   ],
   socialLinks: [
     { ariaLabel: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/fovr.interactive' },

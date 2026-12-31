@@ -22,9 +22,9 @@ const { project } = Astro.props as { project: ProjectEntry };
 const { Content } = await project.render();
 const data = project.data;
 const isDiamondEasy = project.slug === 'diamond-easy';
-const isPlayerPage = ['diamond-easy', 'smash-room', 'forge-of-elements', 'while-it-rains'].includes(project.slug);
+const isPlayerPage = ['diamond-easy', 'smash-room', 'forge-of-elements', 'while-it-rains', 'rubiks-cube-mr-solver'].includes(project.slug);
 const hasPressKit = ['diamond-easy', 'forge-of-elements'].includes(project.slug);
-const hasPrivacyPolicy = hasPressKit || project.slug === 'while-it-rains';
+const hasPrivacyPolicy = hasPressKit || ['while-it-rains', 'rubiks-cube-mr-solver'].includes(project.slug);
 
 
 const metadata = {
@@ -87,11 +87,11 @@ const detailItems: { label: string; value: string }[] = [
 
       <div class:list={['project-hero-card', isPlayerPage && 'player-hero-card']}>
         <Image
-          class={isDiamondEasy || project.slug === 'while-it-rains' ? 'aspect-video w-full object-cover' : 'h-full w-full object-contain p-6'}
+          class={isDiamondEasy || ['while-it-rains', 'rubiks-cube-mr-solver'].includes(project.slug) ? 'aspect-video w-full object-cover' : 'h-full w-full object-contain p-6'}
           src={data.cover.src}
           alt={data.cover.alt}
           width={1280}
-          height={project.slug === 'while-it-rains' ? 720 : 900}
+          height={['while-it-rains', 'rubiks-cube-mr-solver'].includes(project.slug) ? 720 : 900}
           loading="eager"
         />
       </div>

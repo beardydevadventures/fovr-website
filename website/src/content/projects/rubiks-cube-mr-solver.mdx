@@ -1,0 +1,77 @@
+---
+title: 3×3 Cube Solver
+tagline: Scan your cube. Follow the moves.
+excerpt: Solve a real 3×3 puzzle cube in mixed reality on Meta Quest 3 and 3S.
+category: Mixed Reality Experience
+status: Coming soon to Meta Quest
+releaseStage: development
+highlight: false
+order: 3
+cover:
+  src: '@/assets/images/cube-solver/cover.jpg'
+  alt: 3×3 Cube Solver logo with a colourful cube on a deep teal background
+trailer:
+  youtubeId: AETYkB5qiBI
+  title: 3×3 Cube Solver official trailer
+platforms:
+  - Meta Quest 3
+  - Meta Quest 3S
+techStack:
+  - Unity
+  - Meta Quest SDK
+  - Hand Tracking
+  - Controllers
+tags:
+  - Mixed Reality
+  - Puzzle
+  - Passthrough
+  - Quest
+---
+
+import scanVideo from '@/assets/images/cube-solver/scan.mp4?url';
+import turnVideo from '@/assets/images/cube-solver/guided-turn.mp4?url';
+import scanPoster from '@/assets/images/cube-solver/scan.jpg';
+import turnPoster from '@/assets/images/cube-solver/guided-turn.jpg';
+import scanStill from '@/assets/images/cube-solver/01-scan-cube.jpg';
+import reviewStill from '@/assets/images/cube-solver/02-review-colours.jpg';
+import orientStill from '@/assets/images/cube-solver/03-orient-cube.jpg';
+import turnStill from '@/assets/images/cube-solver/04-guided-turn.jpg';
+import solvedStill from '@/assets/images/cube-solver/05-solved.jpg';
+import GameplayLoop from '@/components/ui/GameplayLoop.astro';
+
+## Scan your cube
+
+Hold your cube in front of you and scan each face using the headset camera, or enter the colours yourself. Review and correct the colours before you start solving.
+
+<GameplayLoop src={scanVideo} poster={scanPoster.src} label="Scan a real puzzle cube using the headset camera" caption="Scan your physical cube in mixed reality." />
+
+## Follow the moves
+
+Animated instructions show which layer to turn, in which direction and by how much. Work at your own pace, go back a step or get help undoing a move.
+
+<GameplayLoop src={turnVideo} poster={turnPoster.src} label="Animated instructions for a clockwise turn on the red face" caption="Follow one turn at a time." />
+
+Manual steps are the default. Experimental camera verification is available if you want to try automatic move detection; it may occasionally miss or misread a turn.
+
+## Before you start
+
+- Requires a standard 3×3 cube with white opposite yellow, red opposite orange and blue opposite green. With white on top and red facing you, blue should be on your right.
+- Scan in natural light, ideally with clearly visible seams between stickers.
+- Use hand tracking or controllers.
+- Camera images are processed on your headset and are not saved or uploaded by the app.
+
+Custom colour schemes, picture cubes and other cube sizes are not supported.
+
+## Gameplay
+
+<div className="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <img src={scanStill.src} alt="A green face locked during a real cube scan" width="1440" height="810" className="w-full rounded-xl border border-slate-200 dark:border-slate-700" loading="lazy" />
+  <img src={reviewStill.src} alt="Review and correct the colours on the orange side" width="1440" height="810" className="w-full rounded-xl border border-slate-200 dark:border-slate-700" loading="lazy" />
+  <img src={orientStill.src} alt="Starting orientation instructions on the headset" width="1440" height="810" className="w-full rounded-xl border border-slate-200 dark:border-slate-700" loading="lazy" />
+  <img src={turnStill.src} alt="A player turns their physical cube using the animated red-face guide" width="1440" height="810" className="w-full rounded-xl border border-slate-200 dark:border-slate-700" loading="lazy" />
+  <img src={solvedStill.src} alt="All 18 moves complete beside the solved physical cube" width="1440" height="810" className="w-full rounded-xl border border-slate-200 dark:border-slate-700" loading="lazy" />
+</div>
+
+## Coming soon
+
+3×3 Cube Solver is planned as a free mixed reality experience for Meta Quest 3 and 3S. It is an independent FoVR Interactive app and is not affiliated with any puzzle-cube manufacturer.

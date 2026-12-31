@@ -64,6 +64,17 @@ assert(rainPrivacy.includes('contact@fovrinteractive.net') && rainPrivacy.includ
 for (const route of ['/projects/while-it-rains/', '/projects/while-it-rains/privacy-policy/']) {
   assert(sitemap.includes(route), `Missing ${route} from sitemap`);
 }
+const cube = await read('dist/projects/rubiks-cube-mr-solver/index.html');
+const cubePrivacy = await read('dist/projects/rubiks-cube-mr-solver/privacy-policy/index.html');
+assert(developmentStart >= 0 && catalogue.slice(developmentStart, labsStart).includes('/projects/rubiks-cube-mr-solver'), '3×3 Cube Solver must appear under In development');
+assert(!playNow.includes('/projects/rubiks-cube-mr-solver'), 'Do not present an unreleased app as playable');
+assert(cube.includes('3×3 Cube Solver') && cube.includes('AETYkB5qiBI') && cube.includes('Coming soon to Meta Quest'));
+assert(cube.includes('href="#trailer"') && cube.includes('href="/projects/rubiks-cube-mr-solver/privacy-policy/"'));
+assert((cube.match(/data-gameplay-loop/g) ?? []).length === 2, 'Both cube gameplay clips must render');
+for (const [, asset] of cube.matchAll(/(?:src|poster)="(\/_astro\/[^"?]+\.(?:mp4|jpg))"/g)) await access(new URL(`../dist${asset}`, import.meta.url));
+assert(cubePrivacy.includes('id="data-deletion"') && cubePrivacy.includes('free of charge, regardless of where they live'));
+assert(cubePrivacy.includes('contact@fovrinteractive.net') && cubePrivacy.includes('href="/projects/rubiks-cube-mr-solver/"'));
+for (const route of ['/projects/rubiks-cube-mr-solver/', '/projects/rubiks-cube-mr-solver/privacy-policy/']) assert(sitemap.includes(route), `Missing ${route} from sitemap`);
 const playerPages = ['diamond-easy', 'smash-room', 'forge-of-elements'].map((slug) => `projects/${slug}/index.html`);
 for (const route of playerPages) {
   const page = await read(`dist/${route}`);
